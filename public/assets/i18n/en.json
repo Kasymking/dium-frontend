@@ -16,6 +16,9 @@
       "ADMIN_WALLETS": "Points"
 },
     "VENUES": {
+      "SEARCH": "Search for a venue or dish",
+      "FOUND": "On the menu",
+      "NOT_FOUND": "Nothing found. Try another name.",
       "TITLE": "Venues",
       "SUBTITLE": "Pick a place where it will be delicious today",
       "LOADING": "Looking for the best spots...",
@@ -26,6 +29,8 @@
       "DELIVERY": "Delivery"
     },
     "MENU": {
+      "SEARCH": "Search the menu",
+      "NOT_FOUND": "Nothing found",
       "CATEGORY_ALL": "All",
       "CATEGORY_FOOD": "Food",
       "CATEGORY_DRINK": "Drinks",

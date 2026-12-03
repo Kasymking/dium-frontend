@@ -1,22 +1,27 @@
 import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Venue, Product } from '../../models/api.models';
 import { forkJoin, of } from 'rxjs';
 import { catchError, finalize, switchMap } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
 import { TranslateModule } from '@ngx-translate/core';
+import { matchesSearch } from '../../utils/search';
 
 
 interface VenueWithProducts extends Venue {
   hasItemsInStock?: boolean;
+  products?: Product[];
+  /** Блюда в наличии, подходящие под запрос. */
+  foundProducts?: Product[];
 }
 
 @Component({
   selector: 'app-venue-list',
   standalone: true,
-  imports: [CommonModule, RouterLink, TranslateModule],
+  imports: [CommonModule, FormsModule, RouterLink, TranslateModule],
   templateUrl: './venue-list.component.html'
 })
 export class VenueListComponent implements OnInit {
@@ -24,10 +29,25 @@ export class VenueListComponent implements OnInit {
   private cdr = inject(ChangeDetectorRef);
   
   venues: VenueWithProducts[] = [];
+  filteredVenues: VenueWithProducts[] = [];
+  searchQuery = '';
   isLoading = true;
 
   ngOnInit() {
     this.loadVenuesAndStatus();
+  }
+
+  /** Оставляет заведения, у которых подходит название или хотя бы одно блюдо в наличии. */
+  applySearch() {
+    const query = this.searchQuery.trim();
+    this.filteredVenues = this.venues
+      .map((venue) => ({
+        ...venue,
+        foundProducts: query
+          ? (venue.products ?? []).filter((p) => p.inStock && matchesSearch(query, p.name))
+          : [],
+      }))
+      .filter((venue) => matchesSearch(query, venue.name) || venue.foundProducts.length > 0);
   }
 
   loadVenuesAndStatus() {
@@ -42,7 +62,7 @@ export class VenueListComponent implements OnInit {
             catchError(() => of([])),
             switchMap(products => {
               const hasItems = products.some(p => p.inStock);
-              return of({ ...venue, hasItemsInStock: hasItems });
+              return of({ ...venue, hasItemsInStock: hasItems, products });
             })
           )
         );
@@ -64,6 +84,7 @@ export class VenueListComponent implements OnInit {
           if (diff !== 0) return diff;
           return a.name.localeCompare(b.name);
         });
+        this.applySearch();
         this.cdr.detectChanges();
       },
       error: (err) => console.error('Ошибка загрузки:', err)

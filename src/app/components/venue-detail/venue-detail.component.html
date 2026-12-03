@@ -17,6 +17,13 @@
     </div>
 
     <div *ngIf="!isLoading">
+      <input type="search"
+             [(ngModel)]="searchQuery"
+             (ngModelChange)="applyFilter(currentCategory)"
+             [placeholder]="'MENU.SEARCH' | translate"
+             [attr.aria-label]="'MENU.SEARCH' | translate"
+             class="w-full px-6 py-4 mb-4 bg-white border-2 border-orange-100 focus:border-orange-600 rounded-2xl text-sm font-bold text-orange-900 placeholder:text-orange-900/40 outline-none transition-colors">
+
       <div class="flex gap-2 overflow-x-auto pb-4 no-scrollbar mb-6">
         <button *ngFor="let cat of ['all', 'FOOD', 'DRINK']"
                 (click)="applyFilter(cat)"
@@ -76,9 +83,9 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
           </svg>
         </div>
-        <h2 class="text-2xl font-black text-orange-900 italic uppercase tracking-tighter mb-2">{{ 'MENU.EMPTY_MENU' | translate }}</h2>
-        <p class="text-gray-400 font-bold uppercase text-[10px] tracking-[0.2em] mb-8 max-w-xs leading-relaxed">{{ 'VENUES.EMPTY_SUB' | translate }}</p>
-        <button (click)="applyFilter('all')" 
+        <h2 class="text-2xl font-black text-orange-900 italic uppercase tracking-tighter mb-2">{{ (searchQuery.trim() ? 'MENU.NOT_FOUND' : 'MENU.EMPTY_MENU') | translate }}</h2>
+        <p *ngIf="!searchQuery.trim()" class="text-gray-400 font-bold uppercase text-[10px] tracking-[0.2em] mb-8 max-w-xs leading-relaxed">{{ 'VENUES.EMPTY_SUB' | translate }}</p>
+        <button (click)="showFullMenu()" 
                 class="px-8 py-4 bg-white border-2 border-orange-100 rounded-2xl text-xs font-black uppercase tracking-widest text-orange-600 hover:bg-orange-50 transition-all active:scale-95 shadow-sm">
           {{ 'MENU.SHOW_ALL' | translate }}
         </button>

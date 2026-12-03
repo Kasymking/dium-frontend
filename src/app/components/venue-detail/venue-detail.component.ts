@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { Venue, Product, ModifierGroup, Modifier } from '../../models/api.models';
@@ -7,12 +8,13 @@ import { CartService } from '../../services/cart.service';
 import { finalize, forkJoin } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { TranslateModule } from '@ngx-translate/core';
+import { matchesSearch } from '../../utils/search';
 
 
 @Component({
   selector: 'app-venue-detail',
   standalone: true,
-  imports: [CommonModule, RouterLink, TranslateModule],
+  imports: [CommonModule, FormsModule, RouterLink, TranslateModule],
   templateUrl: './venue-detail.component.html'
 })
 export class VenueDetailComponent implements OnInit {
@@ -25,6 +27,7 @@ export class VenueDetailComponent implements OnInit {
   products: Product[] = [];
   filteredProducts: Product[] = [];
   currentCategory: string = 'all';
+  searchQuery = '';
   isLoading = true;
 
   showModifierModal = false;
@@ -94,6 +97,14 @@ export class VenueDetailComponent implements OnInit {
           return a.name.localeCompare(b.name);
         });
     }
+
+    const query = this.searchQuery.trim();
+    this.filteredProducts = this.filteredProducts.filter((p) => matchesSearch(query, p.name));
+  }
+
+  showFullMenu() {
+    this.searchQuery = '';
+    this.applyFilter('all');
   }
 
 

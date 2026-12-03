@@ -58,17 +58,17 @@
             <div class="mt-auto flex items-center justify-between gap-4">
               <span class="text-xl font-black text-orange-600 italic">{{ product.price }} ₸</span>
 
-              <button *ngIf="product.hasModifiers || !simpleCartQuantities[product.id]"
+              <button *ngIf="product.hasModifiers || !cartQuantity(product)"
                       (click)="handleProductClick(product)"
                       [disabled]="!product.inStock"
                       class="flex-1 bg-gray-900 hover:bg-black disabled:bg-gray-200 text-white font-black py-3 rounded-2xl shadow-lg shadow-gray-200 uppercase text-[10px] tracking-widest transition-all active:scale-95">
                 {{ 'MENU.ADD_TO_CART' | translate }}
               </button>
 
-              <div *ngIf="!product.hasModifiers && simpleCartQuantities[product.id]" 
+              <div *ngIf="!product.hasModifiers && cartQuantity(product)" 
                    class="flex-1 flex items-center justify-between bg-orange-50 rounded-2xl border border-orange-200 p-1.5 h-[44px]">
                 <button (click)="decreaseSimpleQty(product, $event)" class="w-8 h-8 flex items-center justify-center bg-white hover:bg-orange-100 rounded-xl text-orange-600 font-black shadow-sm active:scale-95 transition-all">-</button>
-                <span class="font-black text-orange-900 text-sm">{{ simpleCartQuantities[product.id] }}</span>
+                <span class="font-black text-orange-900 text-sm">{{ cartQuantity(product) }}</span>
                 <button (click)="increaseSimpleQty(product, $event)" class="w-8 h-8 flex items-center justify-center bg-orange-600 hover:bg-orange-700 rounded-xl text-white font-black shadow-sm active:scale-95 transition-all">+</button>
               </div>
             </div>

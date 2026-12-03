@@ -22,6 +22,7 @@ export const appConfig: ApplicationConfig = {
         defaultLanguage: 'ru'
       })
     ),
-    provideTranslateHttpLoader()
+    // Имя файла перевода не меняется при деплое: без этого браузер может взять старый из кэша
+    provideTranslateHttpLoader({ enforceLoading: true })
   ]
 };

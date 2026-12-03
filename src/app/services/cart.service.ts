@@ -5,6 +5,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import type { AuthService } from './auth.service'; 
 import { Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
 import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
@@ -13,6 +14,7 @@ export class CartService {
   private router = inject(Router);
   private platformId = inject(PLATFORM_ID);
   private injector = inject(Injector);
+  private translate = inject(TranslateService);
 
   private cartItems = new BehaviorSubject<CartItem[]>([]);
   public items$ = this.cartItems.asObservable();
@@ -106,7 +108,7 @@ export class CartService {
   prepareForVenue(venueId: number): boolean {
     const current = this.cartVenueId;
     if (current === null || current === venueId) return true;
-    if (!confirm('В корзине товары из другого заведения. Очистить?')) return false;
+    if (!confirm(this.translate.instant('CART.OTHER_VENUE'))) return false;
     this.clearCart();
     return true;
   }
@@ -117,14 +119,9 @@ export class CartService {
       return;
     }
 
-    let items = [...this.cartItems.value];
+    if (!this.prepareForVenue(product.venueId)) return;
 
-    if (items.length > 0 && items[0].venueId !== product.venueId) {
-      if (confirm('В корзине товары из другого заведения. Очистить?')) {
-        this.clearCart();
-        items = [];
-      } else return;
-    }
+    const items = [...this.cartItems.value];
 
     if (items.length === 0) this.loadVenueInfo(product.venueId);
 

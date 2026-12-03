@@ -38,7 +38,10 @@ export class VenueDetailComponent implements OnInit {
   
   selectedQuantity: number = 1;
 
-  simpleCartQuantities: { [productId: number]: number } = {};
+  /** Сколько штук блюда без добавок сейчас в корзине. */
+  cartQuantity(product: Product): number {
+    return this.cartService.getItems().find((item) => item.id === product.id)?.count ?? 0;
+  }
 
   ngOnInit() {
     this.route.paramMap.subscribe(params => {
@@ -115,22 +118,17 @@ export class VenueDetailComponent implements OnInit {
       this.openModifiers(product);
     } else {
       this.cartService.addToCart(product, []);
-      this.simpleCartQuantities[product.id] = 1;
     }
   }
 
   increaseSimpleQty(product: Product, event: Event) {
     event.stopPropagation();
     this.cartService.addToCart(product, []);
-    this.simpleCartQuantities[product.id]++;
   }
 
   decreaseSimpleQty(product: Product, event: Event) {
     event.stopPropagation();
-    if (this.simpleCartQuantities[product.id] > 0) {
-      this.simpleCartQuantities[product.id]--;
-      this.cartService.removeFromCart(product);
-    }
+    this.cartService.removeFromCart(product);
   }
 
 

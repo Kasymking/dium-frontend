@@ -83,6 +83,10 @@
     "PASSWORD_LABEL": "Temporary Password"
   },
   "CART": {
+  "OTHER_VENUE": "Your cart has items from another venue. Clear it?",
+  "PAYER_REQUIRED": "Enter the name of the person paying",
+  "ADDRESS_REQUIRED": "Enter the delivery address",
+  "CHECKOUT_FAILED": "Couldn't place the order",
   "PAYMENT_INFO_TITLE": "Enter the Name of the person paying",
   "PAYMENT_INFO_PLACEHOLDER": "Specify who will make the Kaspi payment ('Alikhan T.')",
   "DELIVERY_METHOD": "How will you get it?",
@@ -210,10 +214,12 @@
     "AUTO_SAVE_NOTE": "Changes are applied immediately",
     "REGISTER_TITLE": "Venue Registration",
     "REGISTER_SUBTITLE": "Add a new spot and open pre-orders for students",
-    "ADMIN_RESTRICTION_NOTE": "Access restricted. Only for Dium ecosystem administrators.",
-    "ADMIN_REGISTER_BUTTON": "Register"
+    "RESTRICTION_NOTE": "Access restricted. Only for Dium ecosystem administrators.",
+    "REGISTER_BUTTON": "Register"
   },
   "ORDERS": {
+  "NO_ONLINE_PAYMENT": "This venue doesn't accept online payment yet",
+  "PAYMENT_FAILED": "Couldn't open the payment page",
   "SEARCHING": "Looking for receipts...",
   "VENUE_LABEL": "Venue",
   "DELIVERY_TO": "Delivery to address",

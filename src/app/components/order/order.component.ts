@@ -5,7 +5,7 @@ import { RouterLink } from '@angular/router';
 import { CustomerDelivery, OrderResponse } from '../../models/api.models';
 import { DeliveryService } from '../../services/delivery.service';
 import { environment } from '../../../environments/environment';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 
 @Component({
@@ -19,6 +19,7 @@ export class OrdersComponent {
   private cdr = inject(ChangeDetectorRef);
   
   private deliveryService = inject(DeliveryService);
+  private translate = inject(TranslateService);
 
   orders = signal<OrderResponse[]>([]);
   /** Доставки заказов по id заказа: курьер и код для получения. */
@@ -102,7 +103,7 @@ export class OrdersComponent {
           if (url && url.startsWith('http')) {
              window.location.href = url;
           } else {
-             alert('Заведение еще не настроило ссылку для оплаты.');
+             alert(this.translate.instant('ORDERS.NO_ONLINE_PAYMENT'));
           }
         },
         error: (err) => {
@@ -111,9 +112,9 @@ export class OrdersComponent {
           this.cdr.detectChanges();
           
           if (err.status === 404 || err.status === 400) {
-              alert('Заведение пока не принимает онлайн-оплату.');
+              alert(this.translate.instant('ORDERS.NO_ONLINE_PAYMENT'));
           } else {
-              alert('Произошла ошибка при попытке открыть оплату.');
+              alert(this.translate.instant('ORDERS.PAYMENT_FAILED'));
           }
         }
       });

@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { CartService } from '../../services/cart.service';
 import { AuthService } from '../../services/auth.service';
 import { Subscription, combineLatest } from 'rxjs';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { FulfillmentType, PaymentMethod, Wallet } from '../../models/api.models';
 import { WalletService, pointsPrice } from '../../services/wallet.service';
 
@@ -23,6 +23,7 @@ export class CartComponent implements OnInit, OnDestroy {
   private cdr = inject(ChangeDetectorRef);
   private walletService = inject(WalletService);
   private platformId = inject(PLATFORM_ID);
+  private translate = inject(TranslateService);
 
   public isSubmitting = false;
   /** Выбор покупателя: самовывоз или доставка (null — ещё не выбрал). Общий с карточкой товара. */
@@ -115,23 +116,23 @@ export class CartComponent implements OnInit, OnDestroy {
     }
 
     if (!this.fulfillment) {
-      alert('Выберите, как получить заказ: самовывоз или доставка');
+      alert(this.translate.instant('CART.CHOOSE_METHOD'));
       return;
     }
 
     const payWithPoints = this.paymentMethod === 'POINTS';
     if (payWithPoints && this.notEnoughPoints > 0) {
-      alert(`Не хватает ${this.notEnoughPoints} баллов`);
+      alert(this.translate.instant('WALLET.POINTS_NOT_ENOUGH', { missing: this.notEnoughPoints }));
       return;
     }
 
     if(!payWithPoints && !this.paymentFrom.trim()) {
-      alert('Пожалуйста, впишите от кого поступит оплата!')
+      alert(this.translate.instant('CART.PAYER_REQUIRED'));
       return;
     }
   
     if (this.isDelivery && !this.address.trim()) {
-      alert('Пожалуйста, введите адрес доставки');
+      alert(this.translate.instant('CART.ADDRESS_REQUIRED'));
       return;
     }
   
@@ -149,7 +150,7 @@ export class CartComponent implements OnInit, OnDestroy {
       error: (err) => {
         this.isSubmitting = false;
         console.error('Ошибка при оформлении заказа', err);
-        alert(err.error?.message || 'Не удалось оформить заказ');
+        alert(err.error?.message || this.translate.instant('CART.CHECKOUT_FAILED'));
         this.cdr.detectChanges();
       }
     });
